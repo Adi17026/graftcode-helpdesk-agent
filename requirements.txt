@@ -1,0 +1,22 @@
+# Dependencies for /agent (the MCP client + LLM agent).
+#
+# /backend has NO dependencies on purpose -- it runs on the standard library
+# alone so Graftcode Gateway can host it with nothing to install. See
+# backend/pyproject.toml.
+
+# Official MCP Python SDK -- Streamable HTTP client used to talk to the
+# Gateway's /mcp endpoint. Pinned to the 1.x client API, which speaks MCP
+# protocol 2025-06-18, the version Graftcode Gateway advertises.
+mcp>=1.9,<2
+
+# LLM providers. Install only the one matching LLM_PROVIDER if you prefer;
+# agent/llm.py imports each lazily inside its own adapter.
+anthropic>=0.40
+openai>=1.50
+
+# Loads .env
+python-dotenv>=1.0
+
+# Tests
+pytest>=8.0
+anyio>=4.0

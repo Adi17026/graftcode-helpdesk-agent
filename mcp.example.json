@@ -1,0 +1,24 @@
+{
+  "_comment": [
+    "Drop-in MCP client config for the endpoint Graftcode Gateway generates.",
+    "The same /mcp endpoint the agent in /agent uses also works unchanged in any",
+    "off-the-shelf MCP client, which is the point of PS11: one Gateway, many clients.",
+    "",
+    "Cursor         -> copy into .cursor/mcp.json",
+    "Claude Desktop -> copy into claude_desktop_config.json (use the stdio bridge",
+    "                  entry below, since it does not speak HTTP/SSE natively)",
+    "",
+    "Adjust the port to match how you started gg. scripts/run-gateway.* uses 8081."
+  ],
+
+  "mcpServers": {
+    "graftcode-helpdesk": {
+      "url": "http://localhost:8081/mcp"
+    },
+
+    "graftcode-helpdesk-stdio-bridge": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "http://localhost:8081/mcp"]
+    }
+  }
+}

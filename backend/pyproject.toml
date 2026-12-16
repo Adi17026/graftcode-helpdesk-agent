@@ -1,0 +1,18 @@
+[project]
+name = "helpdesk-service"
+version = "1.0.0"
+description = "IT helpdesk and ticketing backend, hosted by Graftcode Gateway and exposed as MCP tools."
+requires-python = ">=3.10"
+
+# No runtime dependencies on purpose. Graftcode Gateway loads this module into
+# its own embedded Python runtime, so keeping the backend on the standard
+# library alone (sqlite3, json, datetime) means `gg` can host it with nothing
+# to install.
+dependencies = []
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["helpdesk_service", "store"]
